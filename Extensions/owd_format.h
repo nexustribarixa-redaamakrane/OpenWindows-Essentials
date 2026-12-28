@@ -38,6 +38,24 @@
 #define OWD_LIBTYPE_BOOT        0x03u  /* Early boot library          */
 
 /* ------------------------------------------------------------------ */
+/*  Target Architecture IDs (stored in target_arch; low byte)         */
+/* ------------------------------------------------------------------ */
+
+#include "ow_arch.h"
+
+/* Target Architecture IDs (low-byte aliases to shared OW_ARCH_*; stored in target_arch) */
+#define OWD_ARCH_UNKNOWN    ((uint8_t)OW_ARCH_UNKNOWN)
+#define OWD_ARCH_X86        ((uint8_t)OW_ARCH_X86)
+#define OWD_ARCH_X86_64     ((uint8_t)OW_ARCH_X86_64)
+#define OWD_ARCH_ARM        ((uint8_t)OW_ARCH_ARM)
+#define OWD_ARCH_AARCH64    ((uint8_t)OW_ARCH_AARCH64)
+#define OWD_ARCH_ARM64      ((uint8_t)OW_ARCH_ARM64)
+#define OWD_ARCH_RISCV32    ((uint8_t)OW_ARCH_RISCV32)
+#define OWD_ARCH_RISCV64    ((uint8_t)OW_ARCH_RISCV64)
+#define OWD_ARCH_CROSS_ISA  ((uint8_t)OW_ARCH_CROSS_ISA)
+#define OWD_ARCH_ANY        ((uint8_t)OW_ARCH_ANY)
+
+/* ------------------------------------------------------------------ */
 /*  Symbol Visibility                                                 */
 /* ------------------------------------------------------------------ */
 

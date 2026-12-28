@@ -39,14 +39,24 @@
 #define OWX_GATE_VFS_ENOENT (-5)   /* no such file, or hidden from caller     */
 #define OWX_GATE_VFS_EIO    (-6)   /* backend I/O or a corrupt file           */
 
-/* The trap, and the only place in this header that names a register.
+/* The trap, and the only place in this header that names registers.
  *
- * R8 is pinned with a fixed-register constraint rather than a plain "r": the
- * ABI says argument 3 travels in R8, and an ordinary constraint would let the
- * compiler pick RAX or RCX and silently clobber an argument.  The kernel's trap
- * frame preserves R8, so the local can be reused across calls. */
+ * x86-64: RAX=id, RCX/RDX/R8=args, int $0x80, return in RAX.
+ * AArch64: x8=id, x0-x2=args, svc #0, return in x0.
+ * Both ABIs match OpenWindows syscall dispatcher. */
 static inline int64_t owx_gate_call(int64_t id, int64_t p1, int64_t p2,
                                     int64_t p3) {
+#if defined(__aarch64__) || defined(__arm64__)
+    register int64_t x8 __asm__("x8") = id;
+    register int64_t x0 __asm__("x0") = p1;
+    register int64_t x1 __asm__("x1") = p2;
+    register int64_t x2 __asm__("x2") = p3;
+    __asm__ __volatile__ ("svc #0"
+                          : "+r"(x0)
+                          : "r"(x8), "r"(x1), "r"(x2)
+                          : "memory");
+    return x0;
+#else
     register int64_t p3_r8 __asm__("r8") = p3;
     int64_t ret;
     __asm__ __volatile__ ("int $0x80"
@@ -54,6 +64,7 @@ static inline int64_t owx_gate_call(int64_t id, int64_t p1, int64_t p2,
                           : "a"(id), "c"(p1), "d"(p2), "r"(p3_r8)
                           : "memory", "cc");
     return ret;
+#endif
 }
 
 /* ---- Console output ------------------------------------------------------- */

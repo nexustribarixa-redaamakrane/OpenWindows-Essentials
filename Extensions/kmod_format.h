@@ -19,6 +19,20 @@
 #define KMOD_FORMAT_VERSION     0x0001u
 #define KMOD_MAX_RELOCS         128u
 
+#include "ow_arch.h"
+
+/* Target Architecture IDs (aliases to shared OW_ARCH_*) */
+#define KMOD_ARCH_UNKNOWN    OW_ARCH_UNKNOWN
+#define KMOD_ARCH_X86        OW_ARCH_X86
+#define KMOD_ARCH_X86_64     OW_ARCH_X86_64
+#define KMOD_ARCH_ARM        OW_ARCH_ARM
+#define KMOD_ARCH_AARCH64    OW_ARCH_AARCH64
+#define KMOD_ARCH_ARM64      OW_ARCH_ARM64
+#define KMOD_ARCH_RISCV32    OW_ARCH_RISCV32
+#define KMOD_ARCH_RISCV64    OW_ARCH_RISCV64
+#define KMOD_ARCH_CROSS_ISA  OW_ARCH_CROSS_ISA
+#define KMOD_ARCH_ANY        OW_ARCH_ANY
+
 typedef struct {
     uint32_t offset;            /* In-module offset to patch         */
     uint16_t type;              /* Relocation type                   */

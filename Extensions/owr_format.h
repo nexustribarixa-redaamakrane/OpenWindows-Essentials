@@ -19,6 +19,20 @@
 #define OWR_FORMAT_VERSION      0x0001u
 #define OWR_MAX_RESOURCES       256u
 
+#include "ow_arch.h"
+
+/* Target Architecture IDs (aliases to shared OW_ARCH_*) */
+#define OWR_ARCH_UNKNOWN    OW_ARCH_UNKNOWN
+#define OWR_ARCH_X86        OW_ARCH_X86
+#define OWR_ARCH_X86_64     OW_ARCH_X86_64
+#define OWR_ARCH_ARM        OW_ARCH_ARM
+#define OWR_ARCH_AARCH64    OW_ARCH_AARCH64
+#define OWR_ARCH_ARM64      OW_ARCH_ARM64
+#define OWR_ARCH_RISCV32    OW_ARCH_RISCV32
+#define OWR_ARCH_RISCV64    OW_ARCH_RISCV64
+#define OWR_ARCH_CROSS_ISA  OW_ARCH_CROSS_ISA
+#define OWR_ARCH_ANY        OW_ARCH_ANY
+
 /* Resource Types */
 #define OWR_TYPE_STRING_TABLE   0x01u       /* SUTF-8 string catalog     */
 #define OWR_TYPE_FONT_SUF       0x02u       /* SuperUnicode Font (.suf)  */

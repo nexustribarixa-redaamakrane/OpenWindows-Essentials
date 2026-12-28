@@ -53,6 +53,24 @@
 #define OWX_FLAG_DMA_DIRECT     0x00000020u /* Direct physical DMA mapped     */
 
 /* ------------------------------------------------------------------ */
+/*  Target Architecture IDs (stored in target_arch; low byte)         */
+/* ------------------------------------------------------------------ */
+
+#include "ow_arch.h"
+
+/* Target Architecture IDs (low-byte aliases to shared OW_ARCH_*; stored in target_arch) */
+#define OWX_ARCH_UNKNOWN    ((uint8_t)OW_ARCH_UNKNOWN)
+#define OWX_ARCH_X86        ((uint8_t)OW_ARCH_X86)
+#define OWX_ARCH_X86_64     ((uint8_t)OW_ARCH_X86_64)
+#define OWX_ARCH_ARM        ((uint8_t)OW_ARCH_ARM)
+#define OWX_ARCH_AARCH64    ((uint8_t)OW_ARCH_AARCH64)
+#define OWX_ARCH_ARM64      ((uint8_t)OW_ARCH_ARM64)
+#define OWX_ARCH_RISCV32    ((uint8_t)OW_ARCH_RISCV32)
+#define OWX_ARCH_RISCV64    ((uint8_t)OW_ARCH_RISCV64)
+#define OWX_ARCH_CROSS_ISA  ((uint8_t)OW_ARCH_CROSS_ISA)
+#define OWX_ARCH_ANY        ((uint8_t)OW_ARCH_ANY)
+
+/* ------------------------------------------------------------------ */
 /*  Section Types                                                     */
 /* ------------------------------------------------------------------ */
 

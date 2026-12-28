@@ -19,6 +19,20 @@
 #define OWK_FORMAT_VERSION      0x0001u
 #define OWK_MAX_MODULES         64u
 
+#include "ow_arch.h"
+
+/* Target Architecture IDs (aliases to shared OW_ARCH_*) */
+#define OWK_ARCH_UNKNOWN    OW_ARCH_UNKNOWN
+#define OWK_ARCH_X86        OW_ARCH_X86
+#define OWK_ARCH_X86_64     OW_ARCH_X86_64
+#define OWK_ARCH_ARM        OW_ARCH_ARM
+#define OWK_ARCH_AARCH64    OW_ARCH_AARCH64
+#define OWK_ARCH_ARM64      OW_ARCH_ARM64
+#define OWK_ARCH_RISCV32    OW_ARCH_RISCV32
+#define OWK_ARCH_RISCV64    OW_ARCH_RISCV64
+#define OWK_ARCH_CROSS_ISA  OW_ARCH_CROSS_ISA
+#define OWK_ARCH_ANY        OW_ARCH_ANY
+
 typedef struct {
     uint32_t module_type;       /* 0=OWC Driver, 1=OWD Lib, 2=KEXT, 3=Init OWX */
     uint32_t load_priority;     /* Execution order tier (0=immediate) */

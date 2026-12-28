@@ -20,6 +20,20 @@
 #define OWS_FORMAT_VERSION      0x0001u
 #define OWS_MAX_SYMBOLS         4096u
 
+#include "ow_arch.h"
+
+/* Target Architecture IDs (aliases to shared OW_ARCH_*) */
+#define OWS_ARCH_UNKNOWN    OW_ARCH_UNKNOWN
+#define OWS_ARCH_X86        OW_ARCH_X86
+#define OWS_ARCH_X86_64     OW_ARCH_X86_64
+#define OWS_ARCH_ARM        OW_ARCH_ARM
+#define OWS_ARCH_AARCH64    OW_ARCH_AARCH64
+#define OWS_ARCH_ARM64      OW_ARCH_ARM64
+#define OWS_ARCH_RISCV32    OW_ARCH_RISCV32
+#define OWS_ARCH_RISCV64    OW_ARCH_RISCV64
+#define OWS_ARCH_CROSS_ISA  OW_ARCH_CROSS_ISA
+#define OWS_ARCH_ANY        OW_ARCH_ANY
+
 typedef struct {
     uint64_t start_rva;         /* Relative virtual address start    */
     uint32_t size;              /* Function / symbol byte size       */

@@ -20,6 +20,20 @@
 #define KEXT_FORMAT_VERSION     0x0001u
 #define KEXT_MAX_HOOKS          32u
 
+#include "ow_arch.h"
+
+/* Target Architecture IDs (aliases to shared OW_ARCH_*) */
+#define KEXT_ARCH_UNKNOWN    OW_ARCH_UNKNOWN
+#define KEXT_ARCH_X86        OW_ARCH_X86
+#define KEXT_ARCH_X86_64     OW_ARCH_X86_64
+#define KEXT_ARCH_ARM        OW_ARCH_ARM
+#define KEXT_ARCH_AARCH64    OW_ARCH_AARCH64
+#define KEXT_ARCH_ARM64      OW_ARCH_ARM64
+#define KEXT_ARCH_RISCV32    OW_ARCH_RISCV32
+#define KEXT_ARCH_RISCV64    OW_ARCH_RISCV64
+#define KEXT_ARCH_CROSS_ISA  OW_ARCH_CROSS_ISA
+#define KEXT_ARCH_ANY        OW_ARCH_ANY
+
 /* Subsystem Target Domains */
 #define KEXT_DOMAIN_GENERIC     0x00u
 #define KEXT_DOMAIN_STORAGE     0x01u       /* VIP / OWFS / USFS stack   */

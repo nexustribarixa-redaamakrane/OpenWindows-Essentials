@@ -167,13 +167,19 @@ typedef struct {
 /*  Architecture IDs                                                  */
 /* ------------------------------------------------------------------ */
 
-#define OWC_ARCH_UNKNOWN    0x00000000u
-#define OWC_ARCH_X86        0x00000001u
-#define OWC_ARCH_X86_64     0x00000002u
-#define OWC_ARCH_ARM        0x00000003u
-#define OWC_ARCH_ARM64      0x00000004u
-#define OWC_ARCH_RISCV32    0x00000005u
-#define OWC_ARCH_RISCV64    0x00000006u
+#include "ow_arch.h"
+
+/* Target Architecture IDs (aliases to shared OW_ARCH_*) */
+#define OWC_ARCH_UNKNOWN    OW_ARCH_UNKNOWN
+#define OWC_ARCH_X86        OW_ARCH_X86
+#define OWC_ARCH_X86_64     OW_ARCH_X86_64
+#define OWC_ARCH_ARM        OW_ARCH_ARM
+#define OWC_ARCH_AARCH64    OW_ARCH_AARCH64
+#define OWC_ARCH_ARM64      OW_ARCH_ARM64
+#define OWC_ARCH_RISCV32    OW_ARCH_RISCV32
+#define OWC_ARCH_RISCV64    OW_ARCH_RISCV64
+#define OWC_ARCH_CROSS_ISA  OW_ARCH_CROSS_ISA
+#define OWC_ARCH_ANY        OW_ARCH_ANY
 
 /* ------------------------------------------------------------------ */
 /*  BANcode Sentinel Integration                                       */
