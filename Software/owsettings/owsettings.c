@@ -13,10 +13,11 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include "../owx_gate.h"
+#include "../../Extensions/ow_distro.h"
 
 /* ── Constants ────────────────────────────────────────────────── */
 
-#define OWSETTINGS_VERSION "1.0.0"
+#define OWSETTINGS_VERSION OW_DISTRO_VERSION
 #define OWSETTINGS_VAL_MAX 24u
 #define OWSETTINGS_KEY_MAX 16u
 
@@ -45,10 +46,10 @@ static const char *const owsettings_resolutions[] = {
 };
 
 static owsettings_item_t s_items[] = {
-    { "theme",      OWSETTINGS_ENUM,   "dark",     "dark",     0,   0,   owsettings_themes,      3u },
-    { "resolution", OWSETTINGS_ENUM,   "1024x768", "1024x768", 0,   0,   owsettings_resolutions, 4u },
-    { "volume",     OWSETTINGS_INT,    "60",       "60",       0,   100, NULL,                   0u },
-    { "timezone",   OWSETTINGS_STRING, "UTC",      "UTC",      0,   0,   NULL,                   0u }
+    { "theme",      OWSETTINGS_ENUM,   OW_DISTRO_THEME, OW_DISTRO_THEME, 0,   0,   owsettings_themes,      3u },
+    { "resolution", OWSETTINGS_ENUM,   "1024x768",      "1024x768",      0,   0,   owsettings_resolutions, 4u },
+    { "volume",     OWSETTINGS_INT,    "60",            "60",            0,   100, NULL,                   0u },
+    { "timezone",   OWSETTINGS_STRING, "UTC",           "UTC",           0,   0,   NULL,                   0u }
 };
 #define OWSETTINGS_COUNT (sizeof(s_items) / sizeof(s_items[0]))
 

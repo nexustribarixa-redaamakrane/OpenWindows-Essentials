@@ -37,6 +37,7 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/DLL/unitrans64
     ${CMAKE_SOURCE_DIR}/DLL/kconf64
     ${CMAKE_SOURCE_DIR}/DLL/owwm64
+    ${CMAKE_SOURCE_DIR}/DLL/owds_ui
     ${CMAKE_SOURCE_DIR}/DLL/sufrender
     ${CMAKE_SOURCE_DIR}/vendor/superunicode/suf/include
     ${CMAKE_SOURCE_DIR}/DLL/packmgr
@@ -546,6 +547,13 @@ set(OWWM64_SOURCES ${CMAKE_SOURCE_DIR}/DLL/owwm64/owwm64.c CACHE STRING "Source 
 add_library(owwm64.owd SHARED ${OWWM64_SOURCES})
 ow_freestanding(owwm64.owd)
 ow_owd_props(owwm64.owd "${CMAKE_BINARY_DIR}/DLL")
+
+# --- Portable Desktop Suite UI Controls (owds_ui.owd) ---
+set(OWDS_UI_SOURCES ${CMAKE_SOURCE_DIR}/DLL/owds_ui/owds_ui.c CACHE STRING "Source files for owds_ui.owd")
+add_library(owds_ui.owd SHARED ${OWDS_UI_SOURCES})
+target_link_libraries(owds_ui.owd PRIVATE owwm64.owd)
+ow_freestanding(owds_ui.owd)
+ow_owd_props(owds_ui.owd "${CMAKE_BINARY_DIR}/DLL")
 
 # --- SuperUnicode Font Rasterizer (sufrender.owd) ---
 set(SUFRENDER_SOURCES

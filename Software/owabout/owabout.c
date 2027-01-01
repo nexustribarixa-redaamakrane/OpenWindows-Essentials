@@ -16,21 +16,22 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include "../owx_gate.h"
+#include "../../Extensions/ow_distro.h"
 
-/* ── Build record ─────────────────────────────────────────────── */
+/* ── Build record (overridable by any OpenWindows distribution) ─ */
 
-#define OWABOUT_VERSION "1.0.0"
-#define OWABOUT_BUILD   "20260117.4"
-#define OWABOUT_REVISION "b41c7e2"
-#define OWABOUT_ARCH    "x86_64"
-#define OWABOUT_CPL     "Ring 3 (CPL3)"
+#define OWABOUT_VERSION  OW_DISTRO_VERSION
+#define OWABOUT_BUILD    OW_DISTRO_BUILD
+#define OWABOUT_REVISION OW_DISTRO_REVISION
+#define OWABOUT_ARCH     OW_DISTRO_ARCH
+#define OWABOUT_CPL      "Ring 3 (CPL3)"
 
 /* ── Banner fragments ─────────────────────────────────────────── */
 
 static const char *const s_banner[] = {
     "  +------------------------------------------------------------+",
     "  |                                                            |",
-    "  |   OpenWindows  -  a clean-slate, non-POSIX, NT-like OS     |",
+    "  |   " OW_DISTRO_NAME "  -  " OW_DISTRO_TAGLINE,
     "  |                                                            |",
     "  +------------------------------------------------------------+"
 };
